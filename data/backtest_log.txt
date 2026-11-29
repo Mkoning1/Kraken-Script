@@ -1,80 +1,78 @@
-11:20:57 BTC: 169 nieuwe 1h-candles van kucoin (BTC/USDT), totaal 18743
-11:20:58 ETH: 169 nieuwe 1h-candles van kucoin (ETH/USDT), totaal 18743
-11:20:58 SOL: 169 nieuwe 1h-candles van kucoin (SOL/USDT), totaal 18743
-11:20:58 XRP: 169 nieuwe 1h-candles van kucoin (XRP/USDT), totaal 18743
-11:20:59 ADA: 169 nieuwe 1h-candles van kucoin (ADA/USDT), totaal 18743
-11:20:59 DOGE: 169 nieuwe 1h-candles van kucoin (DOGE/USDT), totaal 18743
-11:21:00 DOT: 169 nieuwe 1h-candles van kucoin (DOT/USDT), totaal 18743
-11:21:00 LINK: 169 nieuwe 1h-candles van kucoin (LINK/USDT), totaal 18743
-11:21:00 AVAX: 169 nieuwe 1h-candles van kucoin (AVAX/USDT), totaal 18743
-11:21:01 LTC: 169 nieuwe 1h-candles van kucoin (LTC/USDT), totaal 18743
-11:21:01 BCH: 169 nieuwe 1h-candles van kucoin (BCH/USDT), totaal 18743
-11:21:01 TRX: 169 nieuwe 1h-candles van kucoin (TRX/USDT), totaal 18743
-11:21:02 ATOM: 169 nieuwe 1h-candles van kucoin (ATOM/USDT), totaal 18743
-11:21:02 UNI: 169 nieuwe 1h-candles van kucoin (UNI/USDT), totaal 18743
-11:21:02 NEAR: 169 nieuwe 1h-candles van kucoin (NEAR/USDT), totaal 18743
-11:21:03 FIL: 169 nieuwe 1h-candles van kucoin (FIL/USDT), totaal 18743
-11:21:03 ICP: 169 nieuwe 1h-candles van kucoin (ICP/USDT), totaal 18743
-11:21:04 APT: 169 nieuwe 1h-candles van kucoin (APT/USDT), totaal 18743
-11:21:04 ARB: 169 nieuwe 1h-candles van kucoin (ARB/USDT), totaal 18743
-11:21:04 OP: 169 nieuwe 1h-candles van kucoin (OP/USDT), totaal 18743
-11:21:05 INJ: 169 nieuwe 1h-candles van kucoin (INJ/USDT), totaal 18743
-11:21:05 SUI: 169 nieuwe 1h-candles van kucoin (SUI/USDT), totaal 18743
-11:21:05 TIA: 169 nieuwe 1h-candles van kucoin (TIA/USDT), totaal 18743
-11:21:06 AAVE: 169 nieuwe 1h-candles van kucoin (AAVE/USDT), totaal 18743
-11:21:06 LDO: 169 nieuwe 1h-candles van kucoin (LDO/USDT), totaal 18743
-11:21:07 ETC: 169 nieuwe 1h-candles van kucoin (ETC/USDT), totaal 18743
-11:21:07 XLM: 169 nieuwe 1h-candles van kucoin (XLM/USDT), totaal 18743
-11:21:07 ALGO: 169 nieuwe 1h-candles van kucoin (ALGO/USDT), totaal 18743
-11:21:08 HBAR: 169 nieuwe 1h-candles van kucoin (HBAR/USDT), totaal 18743
-11:21:08 QNT: 169 nieuwe 1h-candles van kucoin (QNT/USDT), totaal 18743
-11:21:09 GRT: 169 nieuwe 1h-candles van kucoin (GRT/USDT), totaal 18743
-11:21:09 SAND: 169 nieuwe 1h-candles van kucoin (SAND/USDT), totaal 18743
-11:21:09 MANA: 169 nieuwe 1h-candles van kucoin (MANA/USDT), totaal 18743
-11:21:10 FET: 169 nieuwe 1h-candles van kucoin (FET/USDT), totaal 18743
-11:21:10 RENDER: 169 nieuwe 1h-candles van kucoin (RENDER/USDT), totaal 18743
-11:21:10 PEPE: 169 nieuwe 1h-candles van kucoin (PEPE/USDT), totaal 18743
-11:21:11 SHIB: 169 nieuwe 1h-candles van kucoin (SHIB/USDT), totaal 18743
-11:21:11 BONK: 169 nieuwe 1h-candles van kucoin (BONK/USDT), totaal 18743
-11:21:12 WIF: 169 nieuwe 1h-candles van kucoin (WIF/USDT), totaal 18743
-11:21:12 SEI: 169 nieuwe 1h-candles van kucoin (SEI/USDT), totaal 18743
-11:21:13 ZEC: 169 nieuwe 1h-candles van kucoin (ZEC/USDT), totaal 18743
-11:21:13 HYPE: 169 nieuwe 1h-candles van kucoin (HYPE/USDT), totaal 17156
-11:21:13 VVV: 169 nieuwe 1h-candles van kucoin (VVV/USDT), totaal 15913
-11:21:14 TAO: 169 nieuwe 1h-candles van kucoin (TAO/USDT), totaal 18743
-11:21:14 ZRO: 169 nieuwe 1h-candles van kucoin (ZRO/USDT), totaal 18743
-11:21:15 PUMP: 169 nieuwe 1h-candles van kucoin (PUMP/USDT), totaal 11898
-11:21:15   binance niet bereikbaar: binance GET https://api.binance.com/api/v3/exchangeInfo 451  {
+11:54:04 BTC: 168 nieuwe 1h-candles van kucoin (BTC/USDT), totaal 18911
+11:54:05 ETH: 168 nieuwe 1h-candles van kucoin (ETH/USDT), totaal 18911
+11:54:05 SOL: 168 nieuwe 1h-candles van kucoin (SOL/USDT), totaal 18911
+11:54:05 XRP: 168 nieuwe 1h-candles van kucoin (XRP/USDT), totaal 18911
+11:54:06 ADA: 168 nieuwe 1h-candles van kucoin (ADA/USDT), totaal 18911
+11:54:06 DOGE: 168 nieuwe 1h-candles van kucoin (DOGE/USDT), totaal 18911
+11:54:07 DOT: 168 nieuwe 1h-candles van kucoin (DOT/USDT), totaal 18911
+11:54:07 LINK: 168 nieuwe 1h-candles van kucoin (LINK/USDT), totaal 18911
+11:54:08 AVAX: 168 nieuwe 1h-candles van kucoin (AVAX/USDT), totaal 18911
+11:54:08 LTC: 168 nieuwe 1h-candles van kucoin (LTC/USDT), totaal 18911
+11:54:08 BCH: 168 nieuwe 1h-candles van kucoin (BCH/USDT), totaal 18911
+11:54:09 TRX: 168 nieuwe 1h-candles van kucoin (TRX/USDT), totaal 18911
+11:54:09 ATOM: 168 nieuwe 1h-candles van kucoin (ATOM/USDT), totaal 18911
+11:54:10 UNI: 168 nieuwe 1h-candles van kucoin (UNI/USDT), totaal 18911
+11:54:10 NEAR: 168 nieuwe 1h-candles van kucoin (NEAR/USDT), totaal 18911
+11:54:11 FIL: 168 nieuwe 1h-candles van kucoin (FIL/USDT), totaal 18911
+11:54:11 ICP: 168 nieuwe 1h-candles van kucoin (ICP/USDT), totaal 18911
+11:54:12 APT: 168 nieuwe 1h-candles van kucoin (APT/USDT), totaal 18911
+11:54:12 ARB: 168 nieuwe 1h-candles van kucoin (ARB/USDT), totaal 18911
+11:54:12 OP: 168 nieuwe 1h-candles van kucoin (OP/USDT), totaal 18911
+11:54:13 INJ: 168 nieuwe 1h-candles van kucoin (INJ/USDT), totaal 18911
+11:54:13 SUI: 168 nieuwe 1h-candles van kucoin (SUI/USDT), totaal 18911
+11:54:14 TIA: 168 nieuwe 1h-candles van kucoin (TIA/USDT), totaal 18911
+11:54:14 AAVE: 168 nieuwe 1h-candles van kucoin (AAVE/USDT), totaal 18911
+11:54:15 LDO: 168 nieuwe 1h-candles van kucoin (LDO/USDT), totaal 18911
+11:54:15 ETC: 168 nieuwe 1h-candles van kucoin (ETC/USDT), totaal 18911
+11:54:16 XLM: 168 nieuwe 1h-candles van kucoin (XLM/USDT), totaal 18911
+11:54:16 ALGO: 168 nieuwe 1h-candles van kucoin (ALGO/USDT), totaal 18911
+11:54:17 HBAR: 168 nieuwe 1h-candles van kucoin (HBAR/USDT), totaal 18911
+11:54:17 QNT: 168 nieuwe 1h-candles van kucoin (QNT/USDT), totaal 18911
+11:54:18 GRT: 168 nieuwe 1h-candles van kucoin (GRT/USDT), totaal 18911
+11:54:18 SAND: 168 nieuwe 1h-candles van kucoin (SAND/USDT), totaal 18911
+11:54:19 MANA: 168 nieuwe 1h-candles van kucoin (MANA/USDT), totaal 18911
+11:54:19 FET: 168 nieuwe 1h-candles van kucoin (FET/USDT), totaal 18911
+11:54:19 RENDER: 168 nieuwe 1h-candles van kucoin (RENDER/USDT), totaal 18911
+11:54:20 PEPE: 168 nieuwe 1h-candles van kucoin (PEPE/USDT), totaal 18911
+11:54:20 SHIB: 168 nieuwe 1h-candles van kucoin (SHIB/USDT), totaal 18911
+11:54:21 BONK: 168 nieuwe 1h-candles van kucoin (BONK/USDT), totaal 18911
+11:54:21 WIF: 168 nieuwe 1h-candles van kucoin (WIF/USDT), totaal 18911
+11:54:22 SEI: 168 nieuwe 1h-candles van kucoin (SEI/USDT), totaal 18911
+11:54:22 ZEC: 168 nieuwe 1h-candles van kucoin (ZEC/USDT), totaal 18911
+11:54:23 HYPE: 168 nieuwe 1h-candles van kucoin (HYPE/USDT), totaal 17324
+11:54:23 NIGHT: 168 nieuwe 1h-candles van kucoin (NIGHT/USDT), totaal 8521
+11:54:24 TAO: 168 nieuwe 1h-candles van kucoin (TAO/USDT), totaal 18911
+11:54:24   binance niet bereikbaar: binance GET https://api.binance.com/api/v3/exchangeInfo 451  {
   "code": 0,
   "m
-11:21:15 ASTER: historie bijwerken mislukt (ASTER 1h: empty OHLCV page at 1732274475000; history incomplete)
-11:21:19 VIRTUAL: 17351 nieuwe 1h-candles van kucoin (VIRTUAL/USDT), totaal 17351
-11:21:19 ENA: 169 nieuwe 1h-candles van kucoin (ENA/USDT), totaal 18743
-11:21:20 PAXG: 169 nieuwe 1h-candles van kucoin (PAXG/USDT), totaal 18743
-11:21:20 JUP: 169 nieuwe 1h-candles van kucoin (JUP/USDT), totaal 18194
-11:21:22   gateio niet bereikbaar: module 'ccxt' has no attribute 'gateio'
-11:21:23 KNTQ: geen bron met lange historie gevonden
-11:21:23 CRV: 169 nieuwe 1h-candles van kucoin (CRV/USDT), totaal 18362
-11:21:24 NIGHT: 169 nieuwe 1h-candles van kucoin (NIGHT/USDT), totaal 8353
-11:21:24 MON: 1010 nieuwe 1h-candles van kucoin (MON/USDT), totaal 8708
-11:21:25 TRUMP: historie bijwerken mislukt (TRUMP 1h: empty OHLCV page at 1732274484000; history incomplete)
-11:21:25 BNB: ophalen bij binance mislukt ('NoneType' object has no attribute 'fetch_ohlcv')
-11:21:27 BNB: ophalen bij binance mislukt ('NoneType' object has no attribute 'fetch_ohlcv')
-11:21:29 BNB: ophalen bij binance mislukt ('NoneType' object has no attribute 'fetch_ohlcv')
-11:21:31 BNB: ophalen bij binance mislukt ('NoneType' object has no attribute 'fetch_ohlcv')
-11:21:33 BNB: ophalen bij binance mislukt ('NoneType' object has no attribute 'fetch_ohlcv')
-11:21:35 BNB: ophalen bij binance mislukt ('NoneType' object has no attribute 'fetch_ohlcv')
-11:21:37 BNB: 0 nieuwe 1h-candles van binance (BNB/USDT), totaal 17519
-11:21:37 ONDO: 169 nieuwe 1h-candles van kucoin (ONDO/USDT), totaal 18743
-11:21:38 55 munten in de pool, periode 2024-11-22 tot 2026-11-22
-11:21:46 trend4h: 180 trades, gem. 0.019R, rendement 2.3%; zonder beste munt (ZEC/EUR) -12.3%; controleperiode 0.102R
-11:21:52 mean_reversion: 213 trades, gem. -0.39R, rendement -48.9%; zonder beste munt (DOGE/EUR) -49.4%; controleperiode -0.448R
-11:21:59 breakout: 467 trades, gem. -0.226R, rendement -60.3%; zonder beste munt (ZEC/EUR) -64.6%; controleperiode -0.258R
-11:21:59 GEEN GELDIGE BACKTEST voor momentum: 15m-strategie wordt overgeslagen; aparte 15m-engine vereist
-11:21:59 GEEN GELDIGE BACKTEST voor squeeze: 15m-strategie wordt overgeslagen; aparte 15m-engine vereist
-11:21:59 GEEN GELDIGE BACKTEST voor fast_breakout: 15m-strategie wordt overgeslagen; aparte 15m-engine vereist
-11:22:00 trend4h met 5 munten: leerperiode zonder beste munt -4.35R, controleperiode -0.106R, -7.0%
-11:22:01 trend4h met 8 munten: leerperiode zonder beste munt -9.89R, controleperiode 0.102R, 9.0%
-11:22:03 trend4h met 15 munten: leerperiode zonder beste munt -5.67R, controleperiode 0.151R, 7.8%
-11:22:04 Echt-geldteam (trend4h): rendement 0.6%, grootste daling 30.3%, 1 noodstop(s).
-11:22:04 Hele team: 573 trades, rendement -69.0%. BTC vasthouden -38.4%. Klaar in 72 s.
+11:54:24 WLFI: historie bijwerken mislukt (WLFI 1h: empty OHLCV page at 1732881264000; history incomplete)
+11:54:24 ZRO: 168 nieuwe 1h-candles van kucoin (ZRO/USDT), totaal 18911
+11:54:25 TRUMP: historie bijwerken mislukt (TRUMP 1h: empty OHLCV page at 1732881265000; history incomplete)
+11:54:25 VVV: 168 nieuwe 1h-candles van kucoin (VVV/USDT), totaal 16081
+11:54:26 ENA: 168 nieuwe 1h-candles van kucoin (ENA/USDT), totaal 18911
+11:54:26 ONDO: 168 nieuwe 1h-candles van kucoin (ONDO/USDT), totaal 18911
+11:54:27 ASTER: historie bijwerken mislukt (ASTER 1h: empty OHLCV page at 1732881266000; history incomplete)
+11:54:27 PUMP: 168 nieuwe 1h-candles van kucoin (PUMP/USDT), totaal 12066
+11:54:27 VIRTUAL: 168 nieuwe 1h-candles van kucoin (VIRTUAL/USDT), totaal 17519
+11:54:28 CRV: 168 nieuwe 1h-candles van kucoin (CRV/USDT), totaal 18530
+11:54:28 XMR: 843 nieuwe 1h-candles van kucoin (XMR/USDT), totaal 18530
+11:54:28 BNB: ophalen bij binance mislukt ('NoneType' object has no attribute 'fetch_ohlcv')
+11:54:30 BNB: ophalen bij binance mislukt ('NoneType' object has no attribute 'fetch_ohlcv')
+11:54:32 BNB: ophalen bij binance mislukt ('NoneType' object has no attribute 'fetch_ohlcv')
+11:54:34 BNB: ophalen bij binance mislukt ('NoneType' object has no attribute 'fetch_ohlcv')
+11:54:36 BNB: ophalen bij binance mislukt ('NoneType' object has no attribute 'fetch_ohlcv')
+11:54:38 BNB: ophalen bij binance mislukt ('NoneType' object has no attribute 'fetch_ohlcv')
+11:54:41 BNB: 0 nieuwe 1h-candles van binance (BNB/USDT), totaal 17519
+11:54:41 PAXG: 168 nieuwe 1h-candles van kucoin (PAXG/USDT), totaal 18911
+11:54:42 54 munten in de pool, periode 2024-11-29 tot 2026-11-29
+11:54:58 trend4h: 184 trades, gem. 0.037R, rendement 4.5%; zonder beste munt (ZEC/EUR) -9.6%; controleperiode -0.05R
+11:55:10 mean_reversion: 211 trades, gem. -0.363R, rendement -46.5%; zonder beste munt (HYPE/EUR) -47.3%; controleperiode -0.361R
+11:55:24 breakout: 493 trades, gem. -0.268R, rendement -66.0%; zonder beste munt (NEAR/EUR) -67.1%; controleperiode -0.371R
+11:55:24 GEEN GELDIGE BACKTEST voor momentum: 15m-strategie wordt overgeslagen; aparte 15m-engine vereist
+11:55:24 GEEN GELDIGE BACKTEST voor squeeze: 15m-strategie wordt overgeslagen; aparte 15m-engine vereist
+11:55:24 GEEN GELDIGE BACKTEST voor fast_breakout: 15m-strategie wordt overgeslagen; aparte 15m-engine vereist
+11:55:25 trend4h met 5 munten: leerperiode zonder beste munt -2.34R, controleperiode -0.322R, -18.6%
+11:55:26 trend4h met 8 munten: leerperiode zonder beste munt -1.56R, controleperiode -0.05R, -1.4%
+11:55:30 trend4h met 15 munten: leerperiode zonder beste munt -0.13R, controleperiode -0.079R, -11.0%
+11:55:33 Echt-geldteam (trend4h): rendement 5.7%, grootste daling 29.8%, 1 noodstop(s).
+11:55:33 Hele team: 574 trades, rendement -72.7%. BTC vasthouden -39.8%. Klaar in 93 s.
