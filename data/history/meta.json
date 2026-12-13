@@ -290,5 +290,13 @@
  "VIRTUAL": {
   "exchange": "kucoin",
   "symbol": "VIRTUAL/USDT"
+ },
+ "MOG": {
+  "exchange": "kucoin",
+  "symbol": "MOG/USDT"
+ },
+ "PNUT": {
+  "exchange": "kucoin",
+  "symbol": "PNUT/USDT"
  }
 }
