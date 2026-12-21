@@ -1,5 +1,5 @@
 {
-  "generated_ts": 1797281900,
+  "generated_ts": 1797854020,
   "timeframe_minutes": 15,
   "source": "CCXT spot proxy markets; not necessarily Kraken EUR",
   "no_live_promotion": true,
@@ -7,34 +7,34 @@
   "strategies": {
     "momentum": {
       "train": {
-        "trades": 133,
-        "signals": 259,
-        "events": 262,
+        "trades": 137,
+        "signals": 264,
+        "events": 269,
         "open_positions_end": 0,
-        "win_rate_pct": 6.77,
-        "expectancy_r": -0.561,
-        "return_pct": -45.37,
-        "max_drawdown_pct": 45.78,
-        "fees_paid": 330.78,
-        "btc_hold_pct": -0.99
+        "win_rate_pct": 7.3,
+        "expectancy_r": -0.547,
+        "return_pct": -45.57,
+        "max_drawdown_pct": 46.44,
+        "fees_paid": 336.91,
+        "btc_hold_pct": -0.51
       },
       "oos": {
-        "trades": 63,
-        "signals": 135,
-        "events": 123,
+        "trades": 60,
+        "signals": 143,
+        "events": 118,
         "open_positions_end": 0,
-        "win_rate_pct": 12.7,
-        "expectancy_r": -0.463,
-        "return_pct": -21.18,
-        "max_drawdown_pct": 21.77,
-        "fees_paid": 179.43,
-        "btc_hold_pct": -39.68
+        "win_rate_pct": 11.67,
+        "expectancy_r": -0.489,
+        "return_pct": -21.21,
+        "max_drawdown_pct": 22.09,
+        "fees_paid": 170.91,
+        "btc_hold_pct": -41.9
       }
     },
     "squeeze": {
       "train": {
         "trades": 104,
-        "signals": 225,
+        "signals": 230,
         "events": 191,
         "open_positions_end": 0,
         "win_rate_pct": 10.58,
@@ -42,53 +42,53 @@
         "return_pct": -32.29,
         "max_drawdown_pct": 32.29,
         "fees_paid": 295.64,
-        "btc_hold_pct": -0.99
+        "btc_hold_pct": -0.51
       },
       "oos": {
-        "trades": 45,
-        "signals": 131,
-        "events": 85,
+        "trades": 49,
+        "signals": 136,
+        "events": 92,
         "open_positions_end": 0,
-        "win_rate_pct": 4.44,
-        "expectancy_r": -0.753,
-        "return_pct": -24.74,
-        "max_drawdown_pct": 24.81,
-        "fees_paid": 131.8,
-        "btc_hold_pct": -39.68
+        "win_rate_pct": 4.08,
+        "expectancy_r": -0.788,
+        "return_pct": -27.71,
+        "max_drawdown_pct": 27.78,
+        "fees_paid": 141.85,
+        "btc_hold_pct": -41.9
       }
     },
     "fast_breakout": {
       "train": {
-        "trades": 171,
-        "signals": 415,
-        "events": 307,
+        "trades": 174,
+        "signals": 429,
+        "events": 312,
         "open_positions_end": 0,
-        "win_rate_pct": 13.45,
-        "expectancy_r": -0.425,
-        "return_pct": -46.18,
-        "max_drawdown_pct": 46.36,
-        "fees_paid": 403.85,
-        "btc_hold_pct": -0.99
+        "win_rate_pct": 13.79,
+        "expectancy_r": -0.414,
+        "return_pct": -45.8,
+        "max_drawdown_pct": 46.89,
+        "fees_paid": 407.74,
+        "btc_hold_pct": -0.51
       },
       "oos": {
-        "trades": 65,
-        "signals": 180,
-        "events": 109,
+        "trades": 63,
+        "signals": 183,
+        "events": 108,
         "open_positions_end": 0,
-        "win_rate_pct": 10.77,
-        "expectancy_r": -0.632,
-        "return_pct": -28.24,
-        "max_drawdown_pct": 32.36,
-        "fees_paid": 182.62,
-        "btc_hold_pct": -39.68
+        "win_rate_pct": 9.52,
+        "expectancy_r": -0.657,
+        "return_pct": -29.45,
+        "max_drawdown_pct": 34.87,
+        "fees_paid": 181.82,
+        "btc_hold_pct": -41.9
       }
     }
   },
   "approved_for_live": false,
   "window": {
     "start": 1776852000,
-    "split": 1789109100,
-    "end": 1797281100
+    "split": 1789452900,
+    "end": 1797853500
   },
   "validation": "research_only"
 }
