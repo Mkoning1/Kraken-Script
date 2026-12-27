@@ -298,5 +298,13 @@
  "PNUT": {
   "exchange": "kucoin",
   "symbol": "PNUT/USDT"
+ },
+ "RAY": {
+  "exchange": "kucoin",
+  "symbol": "RAY/USDT"
+ },
+ "SYN": {
+  "exchange": "kucoin",
+  "symbol": "SYN/USDT"
  }
 }
