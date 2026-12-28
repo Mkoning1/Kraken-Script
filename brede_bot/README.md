@@ -11,7 +11,7 @@ Handelt met €10 (maximaal €20) in één munt tegelijk, gekozen uit alle brui
 - **Noodstop:** is het potje gehalveerd, dan verkoopt de bot alles en koopt hij nooit meer.
 - Geen leverage.
 
-De bot kijkt elk half uur. Een run duurt twee uur en start daarna zelf de volgende. Kopen kan alleen in de eerste 100 minuten na het sluiten van een kaars van 4 uur.
+De bot kijkt op elk heel en half uur. Een run duurt twee uur en start daarna zelf de volgende. Kopen kan alleen in de eerste 100 minuten na het sluiten van een kaars van 4 uur.
 
 ## Wat de test liet zien
 
