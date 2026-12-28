@@ -17,8 +17,8 @@ from pathlib import Path
 
 from trend_v2 import kraken
 
-from .strategie import (KOSTEN, NOODSTOP, STOP, Kaars, breekt_uit, bruikbaar, btc_stijgt, helft_verkopen,
-                        naar_beneden, omzet)
+from .strategie import (BTC_KAARSEN, KOSTEN, NOODSTOP, STOP, Kaars, breekt_uit, bruikbaar, btc_stijgt,
+                        helft_verkopen, naar_beneden, omzet)
 
 BEGIN = 1798416000                 # 28-12-2026: eerdere orders kunnen niet van deze bot zijn
 KAARS = 4 * 3600
@@ -69,11 +69,14 @@ def laatste_kaars(nu):
     return int(nu) // KAARS * KAARS - KAARS
 
 
-def bitcoin_stijgt(markten, nu):
+def bitcoin_in_de_weg(markten, nu):
+    """Houdt het Bitcoin-filter kopen tegen? Nooit als het filter uit staat."""
+    if not BTC_KAARSEN:
+        return False
     btc = kaarsen("XBTEUR", markten["XBTEUR"], nu)
     if not btc or btc[-1].begin != laatste_kaars(nu):
         raise Stop("De koersen van Bitcoin zijn niet actueel")
-    return btc_stijgt(btc)
+    return not btc_stijgt(btc, BTC_KAARSEN)
 
 
 def zoek_uitbraken(markten, potje_eur, nu):
@@ -300,8 +303,8 @@ def bezwaar_tegen_kopen(orders, eur, rekening, inleg):
 
 def koop(markten, orders, eur, rekening, nu):
     """Koop de meest verhandelde munt die uitbreekt. Geeft (paar, orders) of None."""
-    if not bitcoin_stijgt(markten, nu):
-        print("Bitcoin staat onder het gemiddelde van 100 dagen: niet kopen")
+    if bitcoin_in_de_weg(markten, nu):
+        print(f"Bitcoin staat onder het gemiddelde van {BTC_KAARSEN // 6} dagen: niet kopen")
         return None
     for paar, slot in zoek_uitbraken(markten, eur, nu):
         markt, ident = markten[paar], koop_id(nu, orders)
@@ -347,10 +350,10 @@ def ronde(inleg, stand="bekijken", nu=None):
     markten = haal_markten()
 
     if stand == "bekijken":
-        if bitcoin_stijgt(markten, nu):
-            print("Zou nu kopen:", next(iter(zoek_uitbraken(markten, D(inleg), nu)), ("niets",))[0])
+        if bitcoin_in_de_weg(markten, nu):
+            print(f"Bitcoin staat onder het gemiddelde van {BTC_KAARSEN // 6} dagen: de bot zou nu niets kopen")
         else:
-            print("Bitcoin staat onder het gemiddelde van 100 dagen: de bot zou nu niets kopen")
+            print("Breekt nu uit:", next(iter(zoek_uitbraken(markten, D(inleg), nu)), ("niets",))[0])
         return
 
     orders = eigen_orders()

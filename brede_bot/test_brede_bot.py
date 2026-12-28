@@ -136,8 +136,15 @@ class BotTest(unittest.TestCase):
             self.draai(nep, uren)
         self.assertEqual(len(nep.geplaatst), 2)
 
-    def test_koopt_niet_zonder_btc_trend_uitbraak_of_na_kooptijd(self):
-        for nep, uren in ((NepKraken(btc=False), 0), (NepKraken(breekt=()), 0), (NepKraken(), 2)):
+    def test_bitcoin_filter_geldt_alleen_als_het_aan_staat(self):
+        for kaarsen, aantal in ((0, 2), (120, 0)):
+            nep = NepKraken(btc=False)
+            with patch.object(bot, "BTC_KAARSEN", kaarsen):
+                self.draai(nep)
+            self.assertEqual(len(nep.geplaatst), aantal)
+
+    def test_koopt_niet_zonder_uitbraak_of_na_kooptijd(self):
+        for nep, uren in ((NepKraken(breekt=()), 0), (NepKraken(), 2)):
             self.draai(nep, uren)
             self.assertEqual(nep.geplaatst, [])
 
@@ -309,9 +316,9 @@ class RegelsTest(unittest.TestCase):
         self.assertEqual(rsi([1, 1]), 50)
 
     def test_btc(self):
-        self.assertTrue(btc_stijgt([Kaars(0, 1, 1, 1)] * 599 + [Kaars(0, 2, 2, 1)]))
+        self.assertTrue(btc_stijgt([Kaars(0, 1, 1, 1)] * 119 + [Kaars(0, 2, 2, 1)], 120))
         with self.assertRaises(ValueError):
-            btc_stijgt([Kaars(0, 1, 1, 1)] * 599)
+            btc_stijgt([Kaars(0, 1, 1, 1)] * 119, 120)
 
     def test_bruikbaar(self):
         self.assertEqual([m for m in ("XDG", "PEPE", "USDC", "EURC", "XBT", "PAXG", "USELESS") if bruikbaar(m)],
