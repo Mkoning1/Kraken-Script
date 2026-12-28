@@ -6,7 +6,7 @@ from decimal import Decimal as D
 from unittest.mock import Mock, patch
 
 from brede_bot import bot, doorlopen
-from brede_bot.strategie import Kaars, breekt_uit, bruikbaar, btc_stijgt, helft_verkopen, rsi
+from brede_bot.strategie import Kaars, breekt_uit, bruikbaar, btc_stijgt, helft_verkopen
 from trend_v2 import kraken
 
 UUR = 3600
@@ -30,6 +30,7 @@ class NepKraken:
         self.koers = {p: D("0.1") for p in MUNTEN}
         self.spread, self.aanbod, self.vulling = D(1), "1000000", D(1)
         self.weiger, self.time_out = {}, None
+        self.top24 = D("0.1")
 
     def openbaar(self, methode, **p):
         if methode == "AssetPairs":
@@ -37,17 +38,21 @@ class NepKraken:
                         "lot_decimals": 5, "tick_size": "0.00001", "base": b}
                     for a, (k, w, b, m, _) in MUNTEN.items()}
         if methode == "Ticker":
-            return {MUNTEN[a][0]: {"b": [str(self.koers[a])], "a": [str(self.koers[a] * self.spread)]}
+            return {MUNTEN[a][0]: {"b": [str(self.koers[a])], "a": [str(self.koers[a] * self.spread)],
+                                   "h": ["0", str(self.top24)]}
                     for a in ([p["pair"]] if "pair" in p else MUNTEN)}
         sleutel, *_, omzet = MUNTEN[p["pair"]]
         if methode == "Depth":
             return {sleutel: {"asks": [[str(self.koers[p["pair"]] * self.spread), self.aanbod, 0]], "bids": []}}
-        assert methode == "OHLC" and p["interval"] == 240
-        lopend = self.nu // (4 * UUR) * 4 * UUR
-        rijen = [[lopend - i * 4 * UUR, "0.09", "0.095", "0.08", "0.09", "1", str(omzet), 1] for i in range(700, -1, -1)]
+        assert methode == "OHLC" and p["interval"] == (240 if p["pair"] == "XBTEUR" else 30)
+        lengte = p["interval"] * 60
+        lopend = self.nu // lengte * lengte
+        rijen = [[lopend - i * lengte, "0.09", "0.095", "0.08", "0.09", "1", str(omzet), 1] for i in range(719, -1, -1)]
         hoog = self.btc if p["pair"] == "XBTEUR" else p["pair"] in self.breekt
         rijen[-2][4] = "0.1" if hoog else "0.085"
         rijen[-1][4] = "0.001" if hoog else "9"                   # lopende kaars mag niet meetellen
+        if p["pair"] == "XBTEUR":
+            rijen[-1][4] = "0.1" if hoog else "0.08"              # maar bij Bitcoin juist wel
         return {sleutel: rijen, "last": 0}
 
     def lees(self, methode, **p):
@@ -143,9 +148,11 @@ class BotTest(unittest.TestCase):
                 self.draai(nep)
             self.assertEqual(len(nep.geplaatst), aantal)
 
-    def test_koopt_niet_zonder_uitbraak_of_na_kooptijd(self):
-        for nep, uren in ((NepKraken(breekt=()), 0), (NepKraken(), 2)):
-            self.draai(nep, uren)
+    def test_koopt_niet_zonder_uitbraak_of_ver_onder_de_top(self):
+        ver = NepKraken()
+        ver.top24 = D("0.11")
+        for nep in (NepKraken(breekt=()), ver):
+            self.draai(nep)
             self.assertEqual(nep.geplaatst, [])
 
     def test_koopt_niet_bij_grote_spread_of_te_weinig_aanbod(self):
@@ -202,7 +209,7 @@ class BotTest(unittest.TestCase):
         nep.koers["PEPEEUR"] = D("0.075")
         nep.raak_stop()
         nep.koers["PEPEEUR"] = D("0.1")
-        self.draai(nep, 1)                                       # zelfde kaars: niet opnieuw kopen
+        self.draai(nep, 0.2)                                     # zelfde kaars: niet opnieuw kopen
         self.assertEqual(len(nep.geplaatst), 2)
         self.draai(nep, 4)
         self.assertEqual(nep.geplaatst[2]["type"], "buy")
@@ -301,19 +308,14 @@ class BotTest(unittest.TestCase):
 
 class RegelsTest(unittest.TestCase):
     def rij(self, *slot):
-        basis = [Kaars(i, 1.0, 0.9 + i % 2 / 100, 1) for i in range(200)]
-        return basis + [Kaars(200 + i, s, s, 1) for i, s in enumerate(slot)]
+        basis = [Kaars(i, 1.0, 0.9 + i % 2 / 100, 1) for i in range(700)]
+        return basis + [Kaars(700 + i, s, s, 1) for i, s in enumerate(slot)]
 
     def test_uitbraak(self):
         self.assertTrue(breekt_uit(self.rij(1.01)))
         self.assertFalse(breekt_uit(self.rij(1.0)))
         self.assertFalse(breekt_uit(self.rij(1.2, 1.1)))
         self.assertFalse(breekt_uit(self.rij(1.01)[-100:]))       # te nieuwe munt
-
-    def test_rsi(self):
-        self.assertEqual(rsi([1, 2, 3]), 100)
-        self.assertEqual(rsi([3, 2, 1]), 0)
-        self.assertEqual(rsi([1, 1]), 50)
 
     def test_btc(self):
         self.assertTrue(btc_stijgt([Kaars(0, 1, 1, 1)] * 119 + [Kaars(0, 2, 2, 1)], 120))
