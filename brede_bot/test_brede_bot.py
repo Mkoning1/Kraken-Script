@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from decimal import Decimal as D
 from unittest.mock import Mock, patch
 
-from brede_bot import bot
+from brede_bot import bot, doorlopen
 from brede_bot.strategie import Kaars, breekt_uit, bruikbaar, btc_stijgt, helft_verkopen, rsi
 from trend_v2 import kraken
 
@@ -328,6 +328,22 @@ class RegelsTest(unittest.TestCase):
         self.assertEqual((ident, bot.soort(ident), bot.soort(bot.nieuw_id("w"))), ("brd-2701040800b0", "b", "w"))
         self.assertIsNone(bot.koop_id(NU, {ident: {"vol_exec": "1"}}))
         self.assertEqual(bot.koop_id(NU, {ident: {"vol_exec": "0"}}), "brd-2701040800b1")
+
+
+class DoorlopenTest(unittest.TestCase):
+    def test_elk_half_uur_ook_na_een_mislukte_ronde(self):
+        klok, rondes = [float(NU)], []
+
+        def ronde(opdracht):
+            rondes.append(klok[0])
+            klok[0] += 400                                       # een zoekronde duurt ruim 6 minuten
+            return Mock(returncode=len(rondes) == 2)
+
+        with patch("brede_bot.doorlopen.time.time", lambda: klok[0]), patch("builtins.print"), \
+                patch("brede_bot.doorlopen.time.sleep", lambda s: klok.__setitem__(0, klok[0] + s)), \
+                patch("brede_bot.doorlopen.subprocess.run", ronde):
+            self.assertEqual(doorlopen.loop([]), 1)
+        self.assertEqual([t - NU for t in rondes], [0, 1800, 3600, 5400])
 
 
 if __name__ == "__main__":
