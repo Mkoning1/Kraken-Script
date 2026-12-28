@@ -9,11 +9,11 @@ import time
 
 DUUR = 110 * 60
 HALF_UUR = 30 * 60
-VERSCHUIVING = 7 * 60      # 7 en 37 minuten over het uur
+MARGE = 15                 # seconden na het hele en halve uur, zodat de kaars van Kraken zeker gesloten is
 
 
 def volgende(nu):
-    return ((nu - VERSCHUIVING) // HALF_UUR + 1) * HALF_UUR + VERSCHUIVING
+    return ((nu - MARGE) // HALF_UUR + 1) * HALF_UUR + MARGE
 
 
 def loop(argumenten):

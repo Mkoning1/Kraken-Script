@@ -350,7 +350,7 @@ class DoorlopenTest(unittest.TestCase):
                 patch("brede_bot.doorlopen.time.sleep", lambda s: klok.__setitem__(0, klok[0] + s)), \
                 patch("brede_bot.doorlopen.subprocess.run", ronde):
             self.assertEqual(doorlopen.loop([]), 1)
-        self.assertEqual([t - NU for t in rondes], [0, 1800, 3600, 5400])
+        self.assertEqual([t - NU for t in rondes], [0, 23 * 60 + 15, 53 * 60 + 15, 83 * 60 + 15])
 
 
 if __name__ == "__main__":
