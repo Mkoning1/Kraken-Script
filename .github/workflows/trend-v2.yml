@@ -1,0 +1,63 @@
+name: Trend V2
+
+on:
+  pull_request:
+    paths: ["trend_v2/**", ".github/workflows/trend-v2.yml"]
+  schedule:
+    - cron: "23 6 * * *"   # dagelijks; kopen kan hooguit één keer per week per munt
+  workflow_dispatch:
+    inputs:
+      stand:
+        description: "bekijken = zonder sleutels, controleren = Kraken keurt een order zonder uitvoering"
+        type: choice
+        options: [bekijken, controleren]
+        default: bekijken
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trend-v2-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest trend_v2.test_trend_v2
+      - run: python3 -m trend_v2.bot
+
+  controleren:
+    if: github.event_name == 'workflow_dispatch' && inputs.stand == 'controleren' && github.ref == 'refs/heads/main'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m trend_v2.bot --controleer
+        env:
+          KRAKEN_API_KEY: ${{ secrets.KRAKEN_API_KEY }}
+          KRAKEN_API_SECRET: ${{ secrets.KRAKEN_API_SECRET }}
+
+  # Handelt pas als de repository-variabele TREND_V2_LIVE op "ja" staat.
+  handelen:
+    if: github.event_name == 'schedule' && vars.TREND_V2_LIVE == 'ja' && github.ref == 'refs/heads/main'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m trend_v2.bot --live --inleg "$INLEG"
+        env:
+          INLEG: ${{ vars.TREND_V2_INLEG || '10' }}
+          TREND_V2_LIVE: ${{ vars.TREND_V2_LIVE }}
+          KRAKEN_API_KEY: ${{ secrets.KRAKEN_API_KEY }}
+          KRAKEN_API_SECRET: ${{ secrets.KRAKEN_API_SECRET }}
