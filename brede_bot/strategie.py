@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from decimal import Decimal as D
 
 UITBRAAK = 55              # kaarsen van 4 uur, ruim 9 dagen
-BTC_KAARSEN = 0            # Bitcoin-filter in kaarsen van 4 uur, 0 = uit, 120 = 20 dagen
+BTC_KAARSEN = 120          # Bitcoin-filter: 20 dagen in kaarsen van 4 uur, 0 = uit
 OMZET_KAARSEN = 180        # 30 dagen
 RSI = 14
 STOP = 25                  # procent onder de hoogste koers

@@ -5,7 +5,7 @@ Handelt met €10 (maximaal €20) in één munt tegelijk, gekozen uit alle brui
 ## Regels
 
 - **Welke munten:** alles wat Kraken in euro verhandelt, ook memecoins. Niet: stablecoins, goud, kopieën van andere munten, Bitcoin en Ethereum (die doet trend-V2), munten waarvan de minimale order te groot is en munten met meer dan 1% verschil tussen koop- en verkoopprijs.
-- **Kopen:** altijd, ook als Bitcoin daalt. De bot koopt een munt die na 4 uur hoger sluit dan de hoogste koers van de 9 dagen ervoor. Breken er meer uit, dan kiest hij de munt met de meeste omzet in 30 dagen.
+- **Kopen:** alleen als Bitcoin boven zijn gemiddelde van 20 dagen staat. De bot koopt een munt die na 4 uur hoger sluit dan de hoogste koers van de 9 dagen ervoor. Breken er meer uit, dan kiest hij de munt met de meeste omzet in 30 dagen.
 - **Verkopen:** direct na de aankoop staat er een stop op Kraken, 25% onder de hoogste koers sindsdien. Die loopt mee omhoog en werkt ook als GitHub niet draait.
 - **Winst veiligstellen:** staat de munt 25% hoger dan bij aankoop, dan verkoopt de bot de helft. De stop voor de rest begint dan opnieuw vanaf de koers van dat moment.
 - **Noodstop:** is het potje gehalveerd, dan verkoopt de bot alles en koopt hij nooit meer.
@@ -17,7 +17,7 @@ De bot kijkt elk half uur. Een run duurt twee uur en start daarna zelf de volgen
 
 Getest op 4-uurskoersen van Binance, inclusief munten die daar verdwenen zijn, met kosten en spread. De tabel geldt voor een start met €10 op een willekeurig moment sinds juli 2023 en een looptijd van een jaar.
 
-| | Zonder Bitcoin-filter (nu) | Filter van 20 dagen | Filter van 100 dagen |
+| | Zonder Bitcoin-filter | Filter van 20 dagen (nu) | Filter van 100 dagen |
 |---|---|---|---|
 | Middelste uitkomst na een jaar | €4,90 | €5,00 | €6,30 |
 | Kans op winst | 5% | 14% | 30% |
