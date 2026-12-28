@@ -68,3 +68,9 @@ def plaats(**order):
     """Eén poging. Bij een time-out is onbekend of de order staat, dus nooit herhalen."""
     time.sleep(1)
     return _prive("AddOrder", order)
+
+
+def annuleer(cl_ord_id):
+    """Trek een order in. Eén poging; kijk daarna altijd of de order echt weg is."""
+    time.sleep(1)
+    return _prive("CancelOrder", {"cl_ord_id": cl_ord_id})
