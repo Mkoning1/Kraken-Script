@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from decimal import Decimal as D
 
 UITBRAAK = 55              # kaarsen van 4 uur, ruim 9 dagen
-BTC_KAARSEN = 600          # 100 dagen
+BTC_KAARSEN = 0            # Bitcoin-filter in kaarsen van 4 uur, 0 = uit, 120 = 20 dagen
 OMZET_KAARSEN = 180        # 30 dagen
 RSI = 14
 STOP = 25                  # procent onder de hoogste koers
@@ -40,11 +40,11 @@ def rsi(slot):
     return 100 * op / (op + neer) if op + neer else 50
 
 
-def btc_stijgt(kaarsen):
-    slot = [k.slot for k in kaarsen[-BTC_KAARSEN:]]
-    if len(slot) < BTC_KAARSEN:
-        raise ValueError(f"Minstens {BTC_KAARSEN} kaarsen van Bitcoin nodig, kreeg er {len(slot)}")
-    return slot[-1] > sum(slot) / BTC_KAARSEN
+def btc_stijgt(kaarsen, lengte):
+    slot = [k.slot for k in kaarsen[-lengte:]]
+    if len(slot) < lengte:
+        raise ValueError(f"Minstens {lengte} kaarsen van Bitcoin nodig, kreeg er {len(slot)}")
+    return slot[-1] > sum(slot) / lengte
 
 
 def breekt_uit(kaarsen):
