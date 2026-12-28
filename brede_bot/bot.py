@@ -21,8 +21,9 @@ from .strategie import (BTC_KAARSEN, KOSTEN, NOODSTOP, STOP, Kaars, breekt_uit, 
                         helft_verkopen, naar_beneden, omzet)
 
 BEGIN = 1798416000                 # 28-12-2026: eerdere orders kunnen niet van deze bot zijn
-KAARS = 4 * 3600
-KOOPTIJD = 100 * 60                # zo lang na het sluiten van een kaars mag de bot nog kopen
+KAARS = 30 * 60
+BTC_KAARS = 4 * 3600
+VAN_DE_TOP = D("0.97")             # verder onder de top van 24 uur: geen uitbraak meer, dus niet opvragen
 MIN_INLEG, MAX_INLEG = 10, 20
 MAX_SPREAD = D("1.01")
 MARGE_KOOP = D("0.005")
@@ -58,11 +59,10 @@ def koers(paar, markt):
     return bied, laat
 
 
-def kaarsen(paar, markt, nu):
-    """De afgesloten kaarsen van 4 uur."""
-    rijen = kraken.openbaar("OHLC", pair=paar, interval=240)[markt["sleutel"]]
-    return [Kaars(int(r[0]), float(r[2]), float(r[4]), float(r[5]) * float(r[6]))
-            for r in rijen if int(r[0]) + KAARS <= nu]
+def kaarsen(paar, markt, lengte=KAARS):
+    """Koersen per kaars. De laatste is meestal de kaars die nog loopt."""
+    rijen = kraken.openbaar("OHLC", pair=paar, interval=lengte // 60)[markt["sleutel"]]
+    return [Kaars(int(r[0]), float(r[2]), float(r[4]), float(r[5]) * float(r[6])) for r in rijen]
 
 
 def laatste_kaars(nu):
@@ -73,8 +73,9 @@ def bitcoin_in_de_weg(markten, nu):
     """Houdt het Bitcoin-filter kopen tegen? Nooit als het filter uit staat."""
     if not BTC_KAARSEN:
         return False
-    btc = kaarsen("XBTEUR", markten["XBTEUR"], nu)
-    if not btc or btc[-1].begin != laatste_kaars(nu):
+    # Met de lopende kaars erbij, zodat de laatste koers meetelt.
+    btc = kaarsen("XBTEUR", markten["XBTEUR"], BTC_KAARS)
+    if not btc or btc[-1].begin + 2 * BTC_KAARS <= nu:
         raise Stop("De koersen van Bitcoin zijn niet actueel")
     return not btc_stijgt(btc, BTC_KAARSEN)
 
@@ -90,12 +91,14 @@ def zoek_uitbraken(markten, potje_eur, nu):
         bied, laat = D(boek["b"][0]), D(boek["a"][0])
         if not 0 < bied <= laat or laat / bied > MAX_SPREAD or koopbaar(potje_eur, laat, markten[paar]) == 0:
             continue
+        if laat < D(boek["h"][1]) * VAN_DE_TOP:
+            continue
         time.sleep(1)                      # Kraken staat ongeveer één aanvraag per seconde toe
-        rij = kaarsen(paar, markten[paar], nu)
+        rij = [k for k in kaarsen(paar, markten[paar]) if k.begin + KAARS <= nu]
         bekeken += 1
         if rij and rij[-1].begin == laatste_kaars(nu) and breekt_uit(rij):
             gevonden.append((omzet(rij), paar, D(str(rij[-1].slot))))
-    print(f"{bekeken} munten bekeken, {len(gevonden)} breken uit")
+    print(f"{len(namen)} munten vergeleken, {bekeken} dicht bij hun top, {len(gevonden)} breken uit")
     return [(paar, slot) for _, paar, slot in sorted(gevonden, reverse=True)]
 
 
@@ -376,7 +379,7 @@ def ronde(inleg, stand="bekijken", nu=None):
         print(f"Geen munt in bezit, potje € {eur:.2f} van € {inleg} inleg")
         if bezwaar:
             print(f"Geen aankopen: {bezwaar}")
-        elif nu - laatste_kaars(nu) - KAARS <= KOOPTIJD:
+        else:
             gekocht = koop(markten, orders, eur, rekening, nu)
             if gekocht and positie(potje(gekocht[1], inleg)[1], markten):
                 beheer(gekocht[0], markten[gekocht[0]], gekocht[1], inleg)
