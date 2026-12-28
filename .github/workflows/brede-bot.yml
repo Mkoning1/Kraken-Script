@@ -1,0 +1,65 @@
+name: Brede bot
+
+on:
+  pull_request:
+    paths: ["brede_bot/**", "trend_v2/kraken.py", ".github/workflows/brede-bot.yml"]
+  schedule:
+    - cron: "7,37 * * * *"   # elk half uur; de stop zelf staat op Kraken
+  workflow_dispatch:
+    inputs:
+      stand:
+        description: "bekijken = zonder sleutels, controleren = Kraken keurt een order zonder uitvoering"
+        type: choice
+        options: [bekijken, controleren]
+        default: bekijken
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brede-bot-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    if: github.event_name != 'schedule' || vars.BREDE_BOT_LIVE == 'ja'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest brede_bot.test_brede_bot
+      - run: python3 -m brede_bot.bot
+        if: github.event_name != 'schedule'
+
+  controleren:
+    if: github.event_name == 'workflow_dispatch' && inputs.stand == 'controleren' && github.ref == 'refs/heads/main'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m brede_bot.bot --controleer
+        env:
+          KRAKEN_API_KEY: ${{ secrets.KRAKEN_API_KEY }}
+          KRAKEN_API_SECRET: ${{ secrets.KRAKEN_API_SECRET }}
+
+  # Handelt pas als de repository-variabele BREDE_BOT_LIVE op "ja" staat.
+  handelen:
+    if: github.event_name == 'schedule' && vars.BREDE_BOT_LIVE == 'ja' && github.ref == 'refs/heads/main'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m brede_bot.bot --live --inleg "$INLEG"
+        env:
+          INLEG: ${{ vars.BREDE_BOT_INLEG || '10' }}
+          BREDE_BOT_LIVE: ${{ vars.BREDE_BOT_LIVE }}
+          KRAKEN_API_KEY: ${{ secrets.KRAKEN_API_KEY }}
+          KRAKEN_API_SECRET: ${{ secrets.KRAKEN_API_SECRET }}
