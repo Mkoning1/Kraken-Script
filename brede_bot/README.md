@@ -11,7 +11,7 @@ Handelt met €10 (maximaal €20) in één munt tegelijk, gekozen uit alle brui
 - **Noodstop:** is het potje gehalveerd, dan verkoopt de bot alles en koopt hij nooit meer.
 - Geen leverage.
 
-De bot kijkt elk half uur. Kopen kan alleen in de eerste 100 minuten na het sluiten van een kaars van 4 uur.
+De bot kijkt elk half uur. Een run duurt twee uur en start daarna zelf de volgende. Kopen kan alleen in de eerste 100 minuten na het sluiten van een kaars van 4 uur.
 
 ## Wat de test liet zien
 
@@ -32,7 +32,9 @@ Dit is geen bewezen winstgevende strategie. De regels zijn gekozen nadat de test
 2. Kies Actions, Brede bot, Run workflow, `controleren`. De bot leest dan het saldo en laat Kraken een koop-order en een stop keuren, zonder iets uit te voeren.
 3. Maak onder Settings, Secrets and variables, Actions, Variables de variabele `BREDE_BOT_LIVE` aan met waarde `ja`. De inleg is €10, of het bedrag in `BREDE_BOT_INLEG` (maximaal 20).
 
-Uitzetten: verwijder `BREDE_BOT_LIVE`. Een munt die de bot nog heeft, blijft staan met de stop op Kraken. Trek die stop zelf in als je de munt wilt houden.
+Daarna start de bot vanzelf, uiterlijk na een paar uur. Meteen starten: Run workflow, `live`.
+
+Uitzetten: verwijder `BREDE_BOT_LIVE` en annuleer de lopende run in Actions. Zonder annuleren stopt de bot binnen ongeveer twee uur. Een munt die de bot nog heeft, blijft staan met de stop op Kraken. Trek die stop zelf in als je de munt wilt houden.
 
 ## Goed om te weten
 
